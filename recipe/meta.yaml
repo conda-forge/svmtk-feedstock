@@ -1,4 +1,4 @@
-{% set version = "2.0.1" %}
+{% set version = "2.1.0" %}
 
 package:
   name: svmtk
@@ -6,13 +6,13 @@ package:
 
 source:
   url: https://github.com/SVMTK/SVMTK/archive/v{{ version }}.tar.gz
-  sha256: "7083c34aaff0efde8837715d89ebf84e9e2e2630756b52052667d8b3119ca293"
+  sha256: "e2acda94518b77f85fa2b5f7b9b26bc83bb3440298e02eaefcf47ed61d3bdc2a"
   patches:
     - 0001-Use-C-14.patch  # [osx]
 
 build:
   skip: true  # [win]
-  number: 2
+  number: 0
   script_env:
     - CMAKE_DOWNLOAD_CGAL=OFF
     - CMAKE_DOWNLOAD_PYBIND11=OFF
