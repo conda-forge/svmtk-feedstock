@@ -8,6 +8,9 @@ package:
 source:
   url: https://github.com/SVMTK/SVMTK/archive/v${{ version }}.tar.gz
   sha256: e2acda94518b77f85fa2b5f7b9b26bc83bb3440298e02eaefcf47ed61d3bdc2a
+  patches:
+    # Upstream test splits at exactly the cube edge length; fails on x86_64
+    - 0001-Split-cube-test-between-edges-and-diagonals.patch
 
 build:
   number: 0
