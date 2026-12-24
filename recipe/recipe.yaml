@@ -1,0 +1,78 @@
+context:
+  version: "2.1.0"
+
+package:
+  name: svmtk
+  version: ${{ version }}
+
+source:
+  url: https://github.com/SVMTK/SVMTK/archive/v${{ version }}.tar.gz
+  sha256: e2acda94518b77f85fa2b5f7b9b26bc83bb3440298e02eaefcf47ed61d3bdc2a
+
+build:
+  number: 0
+  skip:
+    - win
+    - match(python, "<3.11")
+  script: ${{ PYTHON }} -m pip install -vv --no-deps --no-build-isolation . -Ccmake.define.DOWNLOAD_CGAL=OFF -Ccmake.define.DOWNLOAD_PYBIND11=OFF
+
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler("cxx") }}
+    - cmake
+    - make
+    - if: build_platform != target_platform
+      then:
+        - cross-python_${{ target_platform }}
+        - python
+        - pybind11 >=3.0
+  host:
+    - libboost-devel
+    - cgal-cpp >=6.2.1
+    - scikit-build-core >=0.10
+    - eigen
+    - gmp
+    - mpfr
+    - pybind11 >=3.0
+    - python
+    - pip
+  run:
+    - gmp
+    - mpfr
+    - numpy
+    - python
+
+tests:
+  - python:
+      imports:
+        - SVMTK
+      pip_check: true
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - pytest
+    script:
+      - pytest -v tests
+
+about:
+  homepage: https://github.com/SVMTK/SVMTK
+  repository: https://github.com/SVMTK/SVMTK
+  summary: Surface Volume Meshing Toolkit (SVMTK)
+  description: |
+    Surface Volume Meshing Toolkit (SVMTK) is a Python frontend
+    for specific 2D and 3D mesh generation methods in the
+    Computational Geometry Algorithms Library (CGAL).
+
+    SVMTK was designed to create volume meshes of soft organic tissue surfaces,
+    like the human brain, with the option to repair unphysical errors on the surfaces.
+  license: GPL-3.0-only
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - jorgensd
+    - minrk
