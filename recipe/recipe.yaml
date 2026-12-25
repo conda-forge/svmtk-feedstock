@@ -54,7 +54,15 @@ tests:
       pip_check: true
   - files:
       source:
-        - tests/
+        - tests/*.py
+        - tests/Data/P.off
+        - tests/Data/cube.mesh
+        - tests/Data/cube.off
+        - tests/Data/cube.stl
+        - tests/Data/mech-holes-shark.off
+        - tests/Data/narrow_gap.off
+        - tests/Data/s1.off
+        - tests/Data/s2.off
     requirements:
       run:
         - pytest
